@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список задач</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+    <div class="container">
+        <section class="hero">
+            <h1>Список задач</h1>
+            <p>Управляйте своими делами легко и стильно.</p>
+            {% if user.is_authenticated %}
+                <div class="nav-actions">
+                    <a class="btn btn-primary" href="{% url 'task_create' %}">Добавить задачу</a>
+                    <a class="btn btn-secondary" href="{% url 'logout' %}">Выйти</a>
+                </div>
+            {% else %}
+                <div class="nav-actions">
+                    <a class="btn btn-primary" href="{% url 'login' %}">Войти</a>
+                    <a class="btn btn-secondary" href="{% url 'register' %}">Регистрация</a>
+                </div>
+            {% endif %}
+        </section>
+
+        <section class="panel">
+            {% if user.is_authenticated %}
+                <p>Привет, {{ user.username }}!</p>
+                {% if tasks %}
+                    {% for task in tasks %}
+                        <div class="card">
+                            <div class="task-content">
+                                <h3>{{ task.title }}</h3>
+                                <p>{{ task.description }}</p>
+                            </div>
+                            <div class="task-badge">{% if task.completed %}Выполнено{% else %}В процессе{% endif %}</div>
+                            <div class="actions">
+                                <a class="btn btn-secondary" href="{% url 'task_update' task.pk %}">Редактировать</a>
+                                <a class="btn btn-danger" href="{% url 'task_delete' task.pk %}">Удалить</a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <p>Пока задач нет. Создайте первую.</p>
+                    </div>
+                {% endif %}
+            {% else %}
+                <p>Чтобы управлять задачами, войдите в систему или создайте аккаунт.</p>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>

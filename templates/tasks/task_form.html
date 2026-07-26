@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if task %}Редактировать задачу{% else %}Новая задача{% endif %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+    <div class="container">
+        <section class="hero">
+            <h1>{% if task %}Редактировать задачу{% else %}Новая задача{% endif %}</h1>
+            <p>Заполните форму и сохраните изменения.</p>
+        </section>
+        <section class="panel">
+            <form class="form-block" method="post">
+                {% csrf_token %}
+                <div>
+                    <label for="title">Название:</label>
+                    <input type="text" id="title" name="title" value="{{ task.title|default:'' }}" required>
+                </div>
+                <div>
+                    <label for="description">Описание:</label>
+                    <textarea id="description" name="description">{{ task.description|default:'' }}</textarea>
+                </div>
+                <label class="checkbox-row">
+                    <input type="checkbox" name="completed" {% if task and task.completed %}checked{% endif %}> Выполнено
+                </label>
+                <div class="nav-actions">
+                    <button class="btn btn-primary" type="submit">Сохранить</button>
+                    <a class="btn btn-secondary" href="{% url 'home' %}">Отмена</a>
+                </div>
+            </form>
+        </section>
+    </div>
+</body>
+</html>
